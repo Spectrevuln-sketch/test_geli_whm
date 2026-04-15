@@ -7,7 +7,7 @@ This project is a simple RESTful API for managing a shop warehouse inventory. It
 1. Clone the repository
 
 ```bash
-git clone <your-repo-url>
+git clone https://github.com/Spectrevuln-sketch/test_geli_whm
 cd warehouse_management
 ```
 
