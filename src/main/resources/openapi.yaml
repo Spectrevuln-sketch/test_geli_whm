@@ -1,0 +1,146 @@
+openapi: 3.0.1
+info:
+  title: Warehouse API
+  version: 1.0.0
+
+paths:
+
+  /items:
+    post:
+      operationId: createItem
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ItemDTO'
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponseItem'
+
+    get:
+      operationId: getItems
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponseItemList'
+
+  /items/{itemId}/variants:
+    post:
+      operationId: createVariant
+      parameters:
+        - name: itemId
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/VariantDTO'
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponseVariant'
+
+  /purchase:
+    post:
+      operationId: purchaseItem
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PurchaseDTO'
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponseVoid'
+
+components:
+  schemas:
+
+    ItemDTO:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        name:
+          type: string
+        description:
+          type: string
+
+    VariantDTO:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        name:
+          type: string
+        price:
+          type: number
+        stock:
+          type: integer
+
+    PurchaseDTO:
+      type: object
+      properties:
+        variantId:
+          type: integer
+        quantity:
+          type: integer
+
+    ApiResponseItem:
+      type: object
+      properties:
+        code:
+          type: string
+        message:
+          type: string
+        data:
+          $ref: '#/components/schemas/ItemDTO'
+
+    ApiResponseItemList:
+      type: object
+      properties:
+        code:
+          type: string
+        message:
+          type: string
+        data:
+          type: array
+          items:
+            $ref: '#/components/schemas/ItemDTO'
+
+    ApiResponseVariant:
+      type: object
+      properties:
+        code:
+          type: string
+        message:
+          type: string
+        data:
+          $ref: '#/components/schemas/VariantDTO'
+
+    ApiResponseVoid:
+      type: object
+      properties:
+        code:
+          type: string
+        message:
+          type: string
